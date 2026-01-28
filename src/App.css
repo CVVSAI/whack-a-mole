@@ -1,0 +1,230 @@
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.score-container, .timer-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.score-container h2, .timer-container h2 {
+    font-size: 1.3em;
+}
+
+#score, #timer {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.game-board {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f0f0f0;
+    border-radius: 15px;
+    max-width: 100%;
+}
+
+.hole {
+    background: #8b4513;
+    border-radius: 50%;
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s;
+}
+
+.hole:active {
+    transform: scale(0.95);
+}
+
+.mole {
+    width: 100%;
+    height: 100%;
+    background: #654321;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    transition: bottom 0.2s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5em;
+}
+
+.hole.mole-up .mole {
+    bottom: 0;
+}
+
+.hole.whacked .mole {
+    background: #ff4444;
+}
+
+.grid-size-selector {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.grid-size-selector label {
+    font-size: 1.3em;
+    font-weight: normal;
+    color: white;
+    white-space: nowrap;
+}
+
+.grid-dropdown {
+    background: white;
+    color: #333;
+    border: 2px solid white;
+    padding: 8px 12px;
+    font-size: 1em;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    outline: none;
+    text-align: center;
+}
+
+.grid-dropdown:hover:not(:disabled) {
+    background: #f0f0ff;
+    transform: scale(1.05);
+}
+
+.grid-dropdown:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.grid-dropdown:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #e0e0e0;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.game-over {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    z-index: 1000;
+}
+
+.game-over h2 {
+    font-size: 2.5em;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.game-over p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+#finalScore {
+    color: #764ba2;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .game-board {
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .mole {
+        font-size: 2em;
+    }
+    
+    .game-info {
+        flex-direction: column;
+    }
+    
+    .grid-dropdown {
+        padding: 6px 10px;
+        font-size: 0.9em;
+    }
+}
